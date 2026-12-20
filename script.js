@@ -323,10 +323,20 @@ async function initializePhotoStorage() {
       })
       .subscribe();
   } catch (error) {
+    console.error('Supabase photo database connection failed:', error);
     cloudClient = null;
     cloudUserId = null;
-    setStorageStatus('Mode perangkat: database belum terhubung', 'warning');
-    if (localItems.length === 0) showToast('Database belum siap. Foto baru akan disimpan di perangkat ini.');
+    const errorMessage = error?.message || '';
+    if (/anonymous sign-ins are disabled/i.test(errorMessage)) {
+      setStorageStatus('Aktifkan Anonymous Sign-Ins di Supabase', 'warning');
+      showToast('Supabase: aktifkan Anonymous Sign-Ins di Authentication → Providers.');
+    } else if (/permission denied|42501|row-level security|schema cache/i.test(errorMessage)) {
+      setStorageStatus('Jalankan database.sql di Supabase SQL Editor', 'warning');
+      showToast('Supabase belum memiliki tabel/izin. Jalankan database.sql di SQL Editor.');
+    } else {
+      setStorageStatus('Mode perangkat: database belum terhubung', 'warning');
+      if (localItems.length === 0) showToast(`Database belum siap: ${errorMessage || 'periksa konfigurasi Supabase'}. Foto disimpan di perangkat ini.`);
+    }
   }
 
   renderTree();
