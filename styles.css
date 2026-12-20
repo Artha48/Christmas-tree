@@ -126,10 +126,18 @@ h1 em { color: #e6c98a; font-weight: 500; }
   .tree-stage { padding-top: 38px; }
 }
 @media (max-width: 560px) {
-  main { padding: 38px 16px 30px; }
-  .tree-stage { padding-top: 20px; }
-  .tree-carousel { height: min(740px, calc((100vw - 56px) * 1.2171053)); scale: min(1, calc((100vw - 56px) / 608px)); }
-  .photo-preview { width: min(320px, calc(100vw - 40px), 56vh); }
+  main { width: 100%; padding: 22px 12px 20px; }
+  .workspace { width: 100%; }
+  .tree-stage { padding-top: 12px; }
+  .tree-carousel {
+    height: min(740px, calc((100vw - 32px) * 1.19355));
+    transform: scale(min(1, calc((100vw - 32px) / 620px))) rotateX(-4deg) rotateY(var(--rotation, 0deg));
+  }
+  .tree-star { width: 48px; height: 48px; }
+  .insert-hint { margin-top: 3px; font-size: 13px; }
+  .storage-status { margin-top: 5px; }
+  .music-toggle { margin-top: 12px; margin-bottom: 20px; }
+  .photo-preview { width: min(320px, calc(100vw - 40px), 48vh); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
