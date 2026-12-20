@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b0610">
+  <meta name="description" content="Simpan momen-momen istimewa dalam pohon Natal penuh kenangan.">
+  <title>Pohon Kenangan — Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true"></div>
+  <main id="top">
+    <section class="workspace" aria-label="Pembuat pohon Natal foto">
+      <div class="tree-stage" id="tree-stage">
+        <div class="tree-glow" aria-hidden="true"></div>
+        <div class="tree-carousel" id="tree-carousel" tabindex="0" role="group" aria-label="Pohon Natal 3D. Seret ke kiri atau kanan untuk memutar.">
+          <div class="tree-star" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><path d="M50 3 57 39 88 17 64 45 97 49 64 55 87 84 57 63 50 97 43 63 13 84 36 55 3 49 36 45 12 17 43 39Z"/><circle cx="50" cy="50" r="8"/></svg>
+          </div>
+          <div class="tree" id="photo-tree" aria-label="Polaroid pada pohon. Pilih bingkai untuk menambahkan atau mengganti satu foto."></div>
+        </div>
+        <input id="photo-input" type="file" accept="image/*,.heic,.heif" hidden>
+      </div>
+      <p class="insert-hint">Click to insert your photo</p>
+      <p class="storage-status" id="storage-status" role="status" aria-live="polite">Menyiapkan penyimpanan foto…</p>
+      <audio id="background-audio" src="lofi_alliwant.m4a" preload="auto" autoplay loop></audio>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">▶</span>
+        <span id="music-label">Putar backsound</span>
+      </button>
+    </section>
+  </main>
+  <dialog class="photo-preview" id="photo-preview" tabindex="-1" aria-label="Pratinjau foto dalam bingkai Polaroid">
+    <div class="preview-polaroid">
+      <img class="preview-image" id="preview-image" alt="Pratinjau foto kenangan">
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
