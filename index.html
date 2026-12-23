@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2b0610">
-  <meta name="description" content="Simpan momen-momen istimewa dalam pohon Natal penuh kenangan.">
-  <title>Pohon Kenangan — Merry Christmas</title>
+  <meta name="description" content="Celebrate your favorite moments with the Tree of Memories.">
+  <title>Tree of Memories — Merry Christmas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,8 +18,24 @@
       <div class="tree-stage" id="tree-stage">
         <div class="tree-glow" aria-hidden="true"></div>
         <div class="tree-carousel" id="tree-carousel" tabindex="0" role="group" aria-label="Pohon Natal 3D. Seret ke kiri atau kanan untuk memutar.">
+          <h1 class="tree-title">Tree of Memories</h1>
           <div class="tree-star" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><path d="M50 3 57 39 88 17 64 45 97 49 64 55 87 84 57 63 50 97 43 63 13 84 36 55 3 49 36 45 12 17 43 39Z"/><circle cx="50" cy="50" r="8"/></svg>
+            <svg viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="star-face" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff8dc"/>
+                  <stop offset=".48" stop-color="#f2d58d"/>
+                  <stop offset="1" stop-color="#c18a43"/>
+                </linearGradient>
+                <radialGradient id="star-center" cx=".35" cy=".3" r=".8">
+                  <stop offset="0" stop-color="#fffef0"/>
+                  <stop offset="1" stop-color="#e8bd68"/>
+                </radialGradient>
+              </defs>
+              <path class="star-depth" d="M50 3 57 39 88 17 64 45 97 49 64 55 87 84 57 63 50 97 43 63 13 84 36 55 3 49 36 45 12 17 43 39Z" transform="translate(0 5)"/>
+              <path class="star-face" d="M50 3 57 39 88 17 64 45 97 49 64 55 87 84 57 63 50 97 43 63 13 84 36 55 3 49 36 45 12 17 43 39Z"/>
+              <circle cx="50" cy="50" r="8"/>
+            </svg>
           </div>
           <div class="tree" id="photo-tree" aria-label="Polaroid pada pohon. Pilih bingkai untuk menambahkan atau mengganti satu foto."></div>
         </div>
