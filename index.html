@@ -13,6 +13,12 @@
 </head>
 <body>
   <div class="snowfall" aria-hidden="true"></div>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Matikan backsound" aria-pressed="true">
+    <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V5l12-2v13M9 18c0 1.1-1.6 2-3.5 2S2 19.1 2 18s1.6-2 3.5-2S9 16.9 9 18Zm12-2c0 1.1-1.6 2-3.5 2S14 17.1 14 16s1.6-2 3.5-2S21 14.9 21 16ZM9 8l12-2"/>
+      <path class="music-slash" d="M3 3 21 21"/>
+    </svg>
+  </button>
   <main id="top">
     <section class="workspace" aria-label="Pembuat pohon Natal foto">
       <div class="tree-stage" id="tree-stage">
@@ -43,11 +49,8 @@
       </div>
       <p class="insert-hint">Click to insert your photo</p>
       <p class="storage-status" id="storage-status" role="status" aria-live="polite">Menyiapkan penyimpanan foto…</p>
-      <audio id="background-audio" src="lofi_alliwant.m4a" preload="auto" autoplay loop></audio>
-      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
-        <span class="music-icon" aria-hidden="true">▶</span>
-        <span id="music-label">Putar backsound</span>
-      </button>
+      <button class="rotate-toggle" id="rotate-toggle" type="button" aria-pressed="false">Rotate Tree</button>
+      <audio id="background-audio" src="we_wish.m4a" preload="auto" autoplay loop></audio>
     </section>
   </main>
   <dialog class="photo-preview" id="photo-preview" tabindex="-1" aria-label="Pratinjau foto dalam bingkai Polaroid">
