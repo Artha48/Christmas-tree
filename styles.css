@@ -134,13 +134,16 @@ h1 em { color: #e6c98a; font-weight: 500; }
   .workspace { margin-top: 0; }
   .tree-stage { padding-top: 56px; }
 }
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   main { width: 100%; padding: 22px 12px 20px; }
   .workspace { width: 100%; }
-  .tree-stage { padding-top: 46px; }
+  .tree-stage {
+    height: calc(46px + min(740px, calc((100vw - 32px) * 1.121212)));
+    padding-top: 46px;
+  }
   .tree-carousel {
-    height: min(740px, calc((100vw - 32px) * 1.19355));
-    transform: scale(min(1, calc((100vw - 32px) / 620px))) rotateX(-4deg) rotateY(var(--rotation, 0deg));
+    height: 740px;
+    transform: scale(min(1, calc((100vw - 32px) / 660px))) rotateX(-4deg) rotateY(var(--rotation, 0deg));
   }
   .tree-star { width: 48px; height: 48px; margin-left: -24px; }
   .insert-hint { margin-top: 3px; font-size: 13px; }
