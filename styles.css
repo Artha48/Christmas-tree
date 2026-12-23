@@ -112,9 +112,15 @@ h1 em { color: #e6c98a; font-weight: 500; }
 .storage-status { width: fit-content; max-width: calc(100% - 24px); margin: 8px auto 0; color: #9c8287; font: 400 10px/1.5 'Poppins', sans-serif; text-align: center; }
 .storage-status[data-mode="cloud"] { color: #a9c5a5; }
 .storage-status[data-mode="warning"] { color: #e6c98a; }
-.music-toggle { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 165px; margin: 18px auto 32px; padding: 10px 16px; border: 1px solid rgba(230,201,138,.42); border-radius: 999px; color: #e0cba9; background: rgba(230,201,138,.07); font: 500 12px 'Poppins', sans-serif; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
-.music-toggle:hover { transform: translateY(-2px); border-color: #e6c98a; background: rgba(230,201,138,.14); }
-.music-icon { font-size: 10px; }
+.music-toggle { position: fixed; z-index: 20; top: 18px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 1px solid rgba(230,201,138,.48); border-radius: 50%; color: #f1d99f; background: rgba(59,16,27,.82); box-shadow: 0 5px 18px rgba(0,0,0,.22); cursor: pointer; transition: background .2s, border-color .2s, transform .2s, color .2s; }
+.music-toggle:hover { transform: translateY(-2px); border-color: #e6c98a; color: #fff5d5; background: #4b1725; }
+.music-icon { display: block; width: 21px; height: 21px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music-slash { opacity: 0; transition: opacity .16s; }
+.music-toggle.is-muted .music-slash { opacity: 1; }
+.rotate-toggle { display: block; min-width: 150px; margin: 16px auto 32px; padding: 10px 20px; border: 1px solid rgba(230,201,138,.48); border-radius: 999px; color: #f1d99f; background: rgba(230,201,138,.08); font: 500 12px 'Poppins', sans-serif; letter-spacing: .04em; cursor: pointer; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.rotate-toggle:hover { transform: translateY(-2px); border-color: #e6c98a; background: rgba(230,201,138,.16); }
+.rotate-toggle[aria-pressed="true"] { border-color: #f0d99f; color: #fff5d5; background: rgba(230,201,138,.19); box-shadow: 0 0 18px rgba(230,201,138,.13); }
+.rotate-toggle:focus-visible, .music-toggle:focus-visible { outline: 2px solid #f3d996; outline-offset: 3px; }
 .snowfall { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .snowflake { position: absolute; top: -12px; width: var(--size); height: var(--size); border-radius: 50%; background: #fff6e6; opacity: var(--opacity); box-shadow: 0 0 6px rgba(255,255,255,.35); animation: snowfall var(--duration) linear infinite; animation-delay: var(--delay); }
 .toast { position: fixed; z-index: 10; bottom: 24px; left: 50%; max-width: calc(100vw - 32px); padding: 11px 16px; border: 1px solid rgba(230,201,138,.35); border-radius: 6px; color: var(--cream); background: #3b101b; box-shadow: 0 8px 24px rgba(0,0,0,.3); font-size: 12px; opacity: 0; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s; pointer-events: none; }
@@ -139,7 +145,8 @@ h1 em { color: #e6c98a; font-weight: 500; }
   .tree-star { width: 48px; height: 48px; margin-left: -24px; }
   .insert-hint { margin-top: 3px; font-size: 13px; }
   .storage-status { margin-top: 5px; }
-  .music-toggle { margin-top: 12px; margin-bottom: 20px; }
+  .music-toggle { top: 12px; right: 12px; width: 40px; height: 40px; }
+  .rotate-toggle { margin-top: 12px; margin-bottom: 20px; }
   .photo-preview { width: min(320px, calc(100vw - 40px), 48vh); }
 }
 @media (prefers-reduced-motion: reduce) {
