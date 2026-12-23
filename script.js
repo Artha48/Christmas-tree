@@ -6,8 +6,7 @@ const toast = document.querySelector('#toast');
 const storageStatus = document.querySelector('#storage-status');
 const backgroundAudio = document.querySelector('#background-audio');
 const musicToggle = document.querySelector('#music-toggle');
-const musicIcon = musicToggle.querySelector('.music-icon');
-const musicLabel = document.querySelector('#music-label');
+const rotateToggle = document.querySelector('#rotate-toggle');
 const photoPreview = document.querySelector('#photo-preview');
 const previewImage = document.querySelector('#preview-image');
 backgroundAudio.loop = true;
@@ -22,9 +21,11 @@ try {
 function syncMusicButton() {
   const isPlaying = !backgroundAudio.paused;
   musicToggle.setAttribute('aria-pressed', String(isPlaying));
-  musicIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
-  musicLabel.textContent = isPlaying ? 'Jeda backsound' : 'Putar backsound';
+  musicToggle.setAttribute('aria-label', isPlaying ? 'Matikan backsound' : 'Nyalakan backsound');
+  musicToggle.classList.toggle('is-muted', !isPlaying);
 }
+
+syncMusicButton();
 
 async function tryStartBackgroundAudio() {
   if (userPausedAudio || !backgroundAudio.paused) return;
@@ -142,6 +143,9 @@ let rotationStart = 0;
 let rotationSensitivity = 0.55;
 let pointerMoved = false;
 let suppressCardClick = false;
+let autoRotate = false;
+let autoRotateFrame = null;
+let previousAutoRotateTime = 0;
 let heicConverterPromise;
 const scenes = [
   'linear-gradient(180deg, #182f3a 0%, #758d8c 51%, #d29d6e 52%, #633b38 100%)',
@@ -605,7 +609,7 @@ musicToggle.addEventListener('click', async () => {
     try {
       await backgroundAudio.play();
     } catch {
-      showToast('File backsound belum bisa diputar. Periksa file lofi_alliwant.m4a.');
+      showToast('File backsound belum bisa diputar. Periksa file we_wish.m4a.');
     }
     syncMusicButton();
     return;
@@ -619,6 +623,31 @@ musicToggle.addEventListener('click', async () => {
   }
   backgroundAudio.pause();
   syncMusicButton();
+});
+
+function autoRotateFrameStep(timestamp) {
+  if (!autoRotate) return;
+  if (previousAutoRotateTime && pointerId === null) {
+    const elapsed = Math.min(timestamp - previousAutoRotateTime, 80);
+    updateRotation(rotation + elapsed * 0.012);
+  }
+  previousAutoRotateTime = timestamp;
+  autoRotateFrame = window.requestAnimationFrame(autoRotateFrameStep);
+}
+
+rotateToggle.addEventListener('click', () => {
+  autoRotate = !autoRotate;
+  rotateToggle.setAttribute('aria-pressed', String(autoRotate));
+  rotateToggle.textContent = autoRotate ? 'Stop Rotation' : 'Rotate Tree';
+  treeCarousel.classList.toggle('is-auto-rotating', autoRotate);
+  if (autoRotate) {
+    previousAutoRotateTime = 0;
+    autoRotateFrame = window.requestAnimationFrame(autoRotateFrameStep);
+  } else {
+    window.cancelAnimationFrame(autoRotateFrame);
+    autoRotateFrame = null;
+    previousAutoRotateTime = 0;
+  }
 });
 
 backgroundAudio.addEventListener('play', syncMusicButton);
